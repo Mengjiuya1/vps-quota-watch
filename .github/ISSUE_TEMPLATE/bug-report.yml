@@ -1,0 +1,25 @@
+name: Bug 报告
+description: 流量计算、采集或看板问题
+labels: ["bug"]
+body:
+  - type: input
+    id: distro
+    attributes:
+      label: Linux 发行版与 Python 版本
+      placeholder: 例如 Ubuntu 22.04 / Python 3.11
+    validations:
+      required: true
+  - type: dropdown
+    id: billing
+    attributes:
+      label: 商家计费口径
+      options: [双向合计, 只算出站, 只算入站, 取较大值, 不清楚]
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 期望与实际结果
+      description: 请勿填写服务器 IP、商家账号、Bot Token 或 Webhook 地址
+    validations:
+      required: true
