@@ -1,0 +1,7 @@
+[Unit]
+Description=Collect VPS traffic counters
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/vps-quota-watch collect
