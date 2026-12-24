@@ -1,0 +1,30 @@
+name: 使用提问
+description: 安装、配置、计费口径或告警设置方面的问题
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提问前可以先看 [常见问题 FAQ](https://github.com/Mengjiuya1/vps-quota-watch/blob/main/docs/FAQ.md)。
+        请勿填写服务器 IP、商家账号密码、Bot Token 或 Webhook 地址。
+  - type: input
+    id: distro
+    attributes:
+      label: Linux 发行版与 Python 版本
+      placeholder: 例如 Ubuntu 22.04 / Python 3.11
+    validations:
+      required: true
+  - type: dropdown
+    id: topic
+    attributes:
+      label: 问题类型
+      options: [安装, 初始化/配置, 计费口径/校准, 定时采集, 状态看板, Webhook/Telegram 告警, 其他]
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: 你想实现什么、卡在哪一步
+      description: 附上你实际执行的命令和完整报错（先删掉 IP、Token 等敏感信息）
+    validations:
+      required: true

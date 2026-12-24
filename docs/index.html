@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vps-quota-watch 演示看板（示例数据）</title>
+<style>
+body{font-family:system-ui,-apple-system,'PingFang SC',sans-serif;margin:0;background:#f6f7f9;color:#16181d}
+main{max-width:760px;margin:0 auto;padding:32px 18px}
+.card{background:#fff;border:1px solid #e3e6ec;border-radius:16px;padding:22px;margin:14px 0}
+.big{font-size:42px;font-weight:750}
+.bar{height:14px;background:#e8ebf0;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:62.4%;background:#2563eb}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.label{color:#6b7280;font-size:13px} .value{font-size:22px;font-weight:650;margin-top:4px}
+.banner{background:#fff7e0;border:1px solid #f0d48a;border-radius:12px;padding:14px 18px;font-weight:650}
+a{color:#2563eb}
+</style></head><body><main>
+<h1>vps-quota-watch 演示看板</h1>
+<p class="banner">⚠️ 本页全部为示例数据，仅用于展示看板长什么样，不是任何真实服务器的数据。</p>
+<p>真实使用时，vps-quota-watch 在你的 VPS 本地读取网卡计数（<code>/proc/net/dev</code>），用 SQLite 保存历史，算出月配额、剩余流量、日均用量、预计用完日期和到期倒计时；流量达到 70% / 85% / 95% 时可通过 Webhook 或 Telegram 告警。不抓商家面板、不存商家账号密码、零第三方依赖。</p>
+<div class="card"><div class="label">剩余流量（示例）</div>
+<div class="big">376.00 GB</div>
+<div class="bar"><div class="fill"></div></div>
+<p>已用 624.00 / 1000 GB（62.4%）· 周期 2026-12-13 至 2027-01-13（示例周期）</p></div>
+<div class="grid">
+<div class="card"><div class="label">日均流量（示例）</div><div class="value">28.36 GB</div></div>
+<div class="card"><div class="label">预计用完（示例）</div><div class="value">2027-01-06</div></div>
+<div class="card"><div class="label">内存（示例）</div><div class="value">43.0%</div></div>
+<div class="card"><div class="label">磁盘（示例）</div><div class="value">38.5%</div></div>
+<div class="card"><div class="label">负载 (1m)（示例）</div><div class="value">0.12</div></div>
+<div class="card"><div class="label">到期（示例）</div><div class="value">2027-12-12</div></div>
+</div>
+<p class="label">网卡 eth0（示例）· 计费口径 total（双向合计）· 支持 total / outbound / inbound / max 四种口径与面板校准值</p>
+<p>安装与使用见 <a href="https://github.com/Mengjiuya1/vps-quota-watch#readme">仓库 README</a>，常见问题见 <a href="https://github.com/Mengjiuya1/vps-quota-watch/blob/main/docs/FAQ.md">FAQ</a>。</p>
+</main></body></html>

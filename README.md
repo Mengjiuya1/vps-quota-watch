@@ -4,6 +4,8 @@
 
 为低价年付 VPS 设计。很多商家只给 500GB～1TB 月流量，面板还经常显示不准或直接挂掉；等收到超额停机通知时已经晚了。
 
+👉 [在线演示看板](https://mengjiuya1.github.io/vps-quota-watch/)（示例数据，仅展示样式） · [常见问题 FAQ](docs/FAQ.md)
+
 ## 设计原则：稳定优先
 
 - **不抓商家面板**：不登录 WHMCS / vePortal，不存商家账号密码，商家改版不会让它失效
@@ -14,9 +16,17 @@
 
 ## 快速开始
 
-```bash
-pip install vps-quota-watch
+一条命令安装（需要 Linux + Python >= 3.10，不需要 sudo；脚本建独立 venv 并链接到 `~/.local/bin`，可重复执行）：
 
+```bash
+curl -fsSL https://raw.githubusercontent.com/Mengjiuya1/vps-quota-watch/main/install.sh | sh
+```
+
+装完确认：依次执行下面的 `init`、`collect`、`status`，能看到流量与系统状态即安装成功。
+
+常见安装失败：没装 Python 或版本太低、缺 `python3-venv`、下载超时、`~/.local/bin` 不在 PATH——处理办法见 [FAQ](docs/FAQ.md#一条命令安装失败怎么办)。也可以手动装：`pip install git+https://github.com/Mengjiuya1/vps-quota-watch.git`（注意：本包未发布到 PyPI，不要用 `pip install vps-quota-watch`）。
+
+```bash
 # 1TB 月流量、每月 13 日重置、2027-12-12 到期、面板当前已用 5.09GB
 vps-quota-watch init \
   --name my-vps \
@@ -112,9 +122,9 @@ vps-quota-watch test-alert
 - [ ] Docker 镜像
 - [ ] vnstat 数据导入
 
-## 参与贡献
+## 参与贡献与反馈
 
-见 [CONTRIBUTING.md](CONTRIBUTING.md)。特别欢迎不同商家、不同计费口径的真实使用反馈。
+见 [CONTRIBUTING.md](CONTRIBUTING.md)。特别欢迎不同商家、不同计费口径的真实使用反馈。提问或报缺陷走 [Issues](https://github.com/Mengjiuya1/vps-quota-watch/issues/new/choose)（有使用提问与 Bug 报告模板），提问前可先看 [FAQ](docs/FAQ.md)。
 
 ## License
 
